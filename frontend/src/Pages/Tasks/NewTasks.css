@@ -1,0 +1,353 @@
+/* Background overlay */
+
+.new-task-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(15, 15, 25, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 1000;
+
+  padding: 20px;
+}
+
+
+/* Modal */
+
+.new-task-modal {
+  width: 100%;
+  max-width: 520px;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  padding: 28px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.2);
+
+  animation: newTaskAppear 0.2s ease-out;
+}
+
+
+/* Small entrance animation */
+
+@keyframes newTaskAppear {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+
+/* Header */
+
+.new-task-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 26px;
+}
+
+
+.new-task-header h2 {
+  margin: 0;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  color: #29294d;
+}
+
+
+.new-task-header p {
+  margin: 6px 0 0;
+
+  font-size: 14px;
+
+  color: #77778a;
+}
+
+
+/* Close button */
+
+.new-task-close {
+  width: 34px;
+  height: 34px;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #f3f3f8;
+
+  color: #555568;
+
+  font-size: 24px;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: 0.2s;
+}
+
+
+.new-task-close:hover {
+  background: #e9e9f2;
+}
+
+
+/* Form */
+
+.form-field {
+  margin-bottom: 20px;
+}
+
+
+.form-field label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  color: #3d3d55;
+}
+
+
+/* Inputs */
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  border: 1px solid #dcdce8;
+
+  border-radius: 10px;
+
+  padding: 12px 14px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  color: #2f2f45;
+
+  outline: none;
+
+  background: #ffffff;
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+
+.form-field input {
+  height: 44px;
+}
+
+
+.form-field textarea {
+  resize: vertical;
+
+  min-height: 90px;
+}
+
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: #635bff;
+
+  box-shadow:
+    0 0 0 3px rgba(99, 91, 255, 0.1);
+}
+
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #aaaabd;
+}
+
+
+/* Preparation time */
+
+.input-with-unit {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.input-with-unit input {
+  width: 120px;
+}
+
+
+.input-with-unit span {
+  font-size: 14px;
+
+  color: #66667a;
+}
+
+
+/* Priority */
+
+.priority-options {
+  display: flex;
+
+  gap: 10px;
+}
+
+
+.priority-option {
+  flex: 1;
+
+  height: 40px;
+
+  border: 1px solid #dedee9;
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #66667a;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+.priority-option:hover {
+  border-color: #635bff;
+}
+
+
+.priority-option.selected {
+  background: #635bff;
+
+  border-color: #635bff;
+
+  color: #ffffff;
+}
+
+
+/* Bottom buttons */
+
+.new-task-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  margin-top: 28px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #eeeeF4;
+}
+
+
+.cancel-button,
+.create-task-button {
+  height: 42px;
+
+  padding: 0 20px;
+
+  border-radius: 9px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+
+.cancel-button {
+  border: 1px solid #dedee9;
+
+  background: #ffffff;
+
+  color: #555568;
+}
+
+
+.cancel-button:hover {
+  background: #f6f6fa;
+}
+
+
+.create-task-button {
+  border: none;
+
+  background: #635bff;
+
+  color: #ffffff;
+}
+
+
+.create-task-button:hover {
+  background: #5149e8;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .new-task-overlay {
+    padding: 12px;
+  }
+
+  .new-task-modal {
+    padding: 22px;
+
+    border-radius: 15px;
+  }
+
+  .new-task-header h2 {
+    font-size: 21px;
+  }
+
+  .new-task-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .create-task-button {
+    width: 100%;
+  }
+
+}
